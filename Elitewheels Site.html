@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EliteWheels | Premium Car Dealership</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: linear-gradient(180deg, #0f172a, #020617);
+    color: white;
+}
+
+/* ================= NAVBAR ================= */
+header {
+    background: #020617;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: bold;
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    header { padding: 20px; }
+
+    nav {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #020617;
+        display: none;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav a { margin: 15px 0; }
+    nav.active { display: flex; }
+    .menu-toggle { display: block; }
+}
+
+/* ================= SECTIONS ================= */
+section {
+    padding: 80px 60px;
+}
+
+@media (max-width: 900px) {
+    section { padding: 60px 20px; }
+}
+
+/* ================= HERO ================= */
+.hero {
+    background: url("https://th.bing.com/th/id/OIP.nyTZkrd4oWPlFxk0qIZtzQHaEJ") center/cover no-repeat;
+    text-align: center;
+    padding: 140px 60px;
+    position: relative;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.3);
+}
+
+.hero * { position: relative; }
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+    color: black;
+    background: rgba(255,255,255,0.75);
+    display: inline-block;
+    padding: 10px 25px;
+    border-radius: 12px;
+}
+
+.hero p {
+    color: black;
+    margin-bottom: 30px;
+}
+
+/* ================= SEARCH BAR ================= */
+.search-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+}
+
+select, input, textarea, button {
+    padding: 12px;
+    border-radius: 6px;
+    border: none;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+
+/* ================= INVENTORY ================= */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: #020617;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card-content { padding: 20px; }
+
+.price {
+    color: #f59e0b;
+    font-weight: bold;
+}
+
+/* ================= ABOUT ================= */
+.about-box {
+    background: #020617;
+    padding: 50px;
+    border-radius: 16px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.about-box p {
+    opacity: 0.85;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.service {
+    background: #020617;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ================= FORMS ================= */
+.two-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.box {
+    background: #020617;
+    padding: 40px;
+    border-radius: 16px;
+}
+
+form {
+    display: grid;
+    gap: 15px;
+}
+
+@media (max-width: 900px) {
+    .two-column { grid-template-columns: 1fr; }
+}
+
+/* ================= FOOTER ================= */
+.footer {
+    margin-top: 80px;
+    background: #020617;
+    padding: 70px 20px 25px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px;
+}
+
+.footer h3, .footer h4 {
+    margin-bottom: 15px;
+}
+
+.footer p, .footer a {
+    font-size: 14px;
+    opacity: 0.8;
+    line-height: 1.6;
+    text-decoration: none;
+    color: white;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.footer a:hover {
+    opacity: 1;
+    color: #2563eb;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 13px;
+    opacity: 0.5;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">EliteWheels</div>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <nav id="nav-links">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#inventory" onclick="closeMenu()">Inventory</a>
+        <a href="#about" onclick="closeMenu()">About</a>
+        <a href="#finance" onclick="closeMenu()">Finance</a>
+        <a href="#testdrive" onclick="closeMenu()">Book Test Drive</a>
+        <a href="#contact" onclick="closeMenu()">Contact</a>
+    </nav>
+</header>
+
+<section id="home" class="hero">
+    <h1>Find Your Perfect Car</h1>
+    <p>Search premium new & used vehicles at EliteWheels</p>
+
+    <div class="search-bar">
+        <select id="year">
+            <option value="">Any Year</option>
+            <option>2024</option>
+            <option>2023</option>
+            <option>2022</option>
+        </select>
+
+        <select id="make">
+            <option value="">Any Make</option>
+            <option>Audi</option>
+            <option>BMW</option>
+            <option>Tesla</option>
+        </select>
+
+        <select id="model">
+            <option value="">Any Model</option>
+            <option>A4</option>
+            <option>X5</option>
+            <option>Model 3</option>
+        </select>
+
+        <select id="condition">
+            <option value="">Any Condition</option>
+            <option>New</option>
+            <option>Used</option>
+        </select>
+
+        <button onclick="applyFilters()">Search</button>
+    </div>
+</section>
+
+<section id="inventory">
+    <h2>Featured Inventory</h2><br>
+
+    <div class="cards">
+        <div class="card" data-year="2023" data-make="Audi" data-model="A4" data-condition="Used">
+            <img src="https://www.motortrend.com/files/66da3b892c419000086bf430/4-2025-audi-a4-rear-view.jpg">
+            <div class="card-content">
+                <h3>Audi A4</h3>
+                <p class="price">£29,000</p>
+                <a href="#detailsAudi" class="btn">View Details</a>
+            </div>
+        </div>
+
+        <div class="card" data-year="2022" data-make="BMW" data-model="X5" data-condition="Used">
+            <img src="https://images.unsplash.com/photo-1617531653332-bd46c24f2068">
+            <div class="card-content">
+                <h3>BMW X5</h3>
+                <p class="price">£39,000</p>
+                <a href="#detailsBMW" class="btn">View Details</a>
+            </div>
+        </div>
+
+        <div class="card" data-year="2024" data-make="Tesla" data-model="Model 3" data-condition="New">
+            <img src="https://images.unsplash.com/photo-1619767886558-efdc259cde1a">
+            <div class="card-content">
+                <h3>Tesla Model 3</h3>
+                <p class="price">£35,000</p>
+                <a href="#detailsTesla" class="btn">View Details</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Car Details Sections -->
+<section id="detailsAudi">
+    <div class="about-box">
+        <h2>Audi A4 Details</h2>
+        <p><strong>Year:</strong> 2023</p>
+        <p><strong>Mileage:</strong> 15,000 miles</p>
+        <p><strong>Fuel:</strong> Petrol</p>
+        <p><strong>Transmission:</strong> Automatic</p>
+    </div>
+</section>
+
+<section id="detailsBMW">
+    <div class="about-box">
+        <h2>BMW X5 Details</h2>
+        <p><strong>Year:</strong> 2022</p>
+        <p><strong>Mileage:</strong> 20,000 miles</p>
+        <p><strong>Fuel:</strong> Diesel</p>
+        <p><strong>Transmission:</strong> Automatic</p>
+    </div>
+</section>
+
+<section id="detailsTesla">
+    <div class="about-box">
+        <h2>Tesla Model 3 Details</h2>
+        <p><strong>Year:</strong> 2024</p>
+        <p><strong>Mileage:</strong> 5,000 miles</p>
+        <p><strong>Fuel:</strong> Electric</p>
+        <p><strong>Transmission:</strong> Automatic</p>
+    </div>
+</section>
+
+<section id="about">
+    <div class="about-box">
+        <h2>About EliteWheels</h2>
+        <p>
+            EliteWheels is a premium automotive dealership offering carefully selected
+            new and used vehicles with transparent pricing and trusted service.
+        </p>
+
+        <h3>Our Services</h3>
+        <div class="services">
+            <div class="service">🚗 New & Used Car Sales</div>
+            <div class="service">💳 Flexible Finance Options</div>
+            <div class="service">🔧 Warranty & Inspection</div>
+            <div class="service">🔄 Part Exchange</div>
+            <div class="service">⚡ EV Specialists</div>
+        </div>
+    </div>
+</section>
+
+<section id="finance">
+    <div class="about-box">
+        <h2>Finance Calculator</h2>
+        <form id="financeForm">
+            <input type="number" id="price" placeholder="Car Price (£)" required>
+            <input type="number" id="deposit" placeholder="Deposit (£)" required>
+            <input type="number" id="months" placeholder="Loan Term (Months)" required>
+            <button type="submit">Calculate</button>
+        </form>
+        <h3 id="financeResult"></h3>
+    </div>
+</section>
+
+<!-- Book Test Drive Section -->
+<section id="testdrive">
+    <div class="about-box">
+        <h2>Book a Test Drive</h2>
+        <form id="testDriveForm">
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email" required>
+            <input type="datetime-local" required>
+            <button type="submit">Book Test Drive</button>
+        </form>
+    </div>
+</section>
+
+<section class="two-column">
+    <div id="contact" class="box">
+        <h2>Contact Us</h2>
+        <form>
+            <input placeholder="Your Name" required>
+            <input placeholder="Your Email" required>
+            <textarea placeholder="Your Message" required></textarea>
+            <button>Send Message</button>
+        </form>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div>
+            <h3>EliteWheels</h3>
+            <p>Premium dealership delivering trusted vehicles and exceptional service.</p>
+        </div>
+
+        <div>
+            <h4>Quick Links</h4>
+            <a href="#home">Home</a>
+            <a href="#inventory">Inventory</a>
+            <a href="#about">About</a>
+            <a href="#finance">Finance</a>
+            <a href="#testdrive">Book Test Drive</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <div>
+            <h4>Contact</h4>
+            <p>📍 London, UK</p>
+            <p>📞 +44 20 1234 5678</p>
+            <p>✉️ info@elitewheels.com</p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2024 EliteWheels. All rights reserved.
+    </div>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("nav-links").classList.toggle("active");
+}
+
+function closeMenu() {
+    document.getElementById("nav-links").classList.remove("active");
+}
+
+function applyFilters() {
+    const year = document.getElementById("year").value;
+    const make = document.getElementById("make").value;
+    const model = document.getElementById("model").value;
+    const condition = document.getElementById("condition").value;
+
+    document.querySelectorAll(".card").forEach(card => {
+        let show = true;
+
+        if (year && card.dataset.year !== year) show = false;
+        if (make && card.dataset.make !== make) show = false;
+        if (model && card.dataset.model !== model) show = false;
+        if (condition && card.dataset.condition !== condition) show = false;
+
+        card.style.display = show ? "block" : "none";
+    });
+}
+
+// Finance calculator
+document.getElementById("financeForm")?.addEventListener("submit", function(e) {
+    e.preventDefault();
+    const price = parseFloat(document.getElementById("price").value);
+    const deposit = parseFloat(document.getElementById("deposit").value);
+    const months = parseFloat(document.getElementById("months").value);
+
+    const monthly = (price - deposit) / months;
+
+    document.getElementById("financeResult").innerText =
+        "Estimated Monthly Payment: £" + monthly.toFixed(2);
+});
+
+// Test Drive Form
+document.getElementById("testDriveForm")?.addEventListener("submit", function(e) {
+    e.preventDefault();
+    alert("Test Drive Booked Successfully!");
+    this.reset();
+});
+</script>
+
+</body>
+</html>
